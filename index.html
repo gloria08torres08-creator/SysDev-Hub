@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SysDev Hub — Recursos y descargas para Ingeniería en Sistemas</title>
+<meta name="description" content="Portal para estudiantes de Ingeniería en Sistemas Computacionales: descarga fácil de lenguajes de programación, sistemas operativos y herramientas de desarrollo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f1e;
+    --bg-2:#0f1730;
+    --panel:#141d3a;
+    --panel-2:#1a2548;
+    --line:#253158;
+    --cyan:#22d3ee;
+    --violet:#8b5cf6;
+    --green:#34d399;
+    --amber:#fbbf24;
+    --pink:#f472b6;
+    --text:#e7edf9;
+    --muted:#9aa8c7;
+    --radius:18px;
+}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+  h1,h2,h3,h4{font-family:'Sora','Inter',system-ui,sans-serif;line-height:1.25;color:#fff;letter-spacing:-.01em}
+  a{text-decoration:none;color:inherit}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .container{width:min(1180px,92%);margin:0 auto}
+  section.view{display:none;padding:84px 0}
+  section.view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== Nav ===== */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(10,15,30,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.12rem;color:#fff}
+  .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:.86rem;font-weight:700;color:#04121f;box-shadow:0 6px 18px rgba(34,211,238,.35)}
+  nav.menu{display:flex;align-items:center;gap:4px}
+  nav.menu a{padding:9px 15px;border-radius:11px;font-size:.92rem;font-weight:500;color:var(--muted);transition:all .2s}
+  nav.menu a:hover{color:#fff;background:var(--panel)}
+  nav.menu a.active{color:#04121f;background:linear-gradient(135deg,var(--cyan),#67e8f9);font-weight:600}
+  .nav-cta{background:linear-gradient(135deg,var(--violet),#6d28d9);color:#fff;padding:10px 20px;border-radius:12px;font-weight:600;font-size:.9rem;transition:all .2s}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(139,92,246,.4)}
+  .hamburger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;border-radius:2px}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;overflow:hidden;padding:96px 0 80px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 340px at 80% 0%,rgba(34,211,238,.18),transparent 60%),radial-gradient(640px 360px at 10% 100%,rgba(139,92,246,.2),transparent 60%);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+  .eyebrow-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);color:var(--cyan);padding:8px 18px;border-radius:999px;font-size:.84rem;font-weight:600;margin-bottom:22px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(52,211,153,.22)}
+  .hero h1{font-size:3.1rem;font-weight:800;margin-bottom:20px;max-width:640px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:1.08rem;max-width:560px;margin-bottom:28px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:13px;font-weight:600;font-size:.95rem;cursor:pointer;border:0;transition:all .2s}
+  .btn-cyan{background:linear-gradient(135deg,var(--cyan),#0ea5b7);color:#04121f;box-shadow:0 12px 28px rgba(34,211,238,.3)}
+  .btn-cyan:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--panel)}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+  .stat b{display:block;font-family:'Sora',sans-serif;font-size:1.55rem;color:var(--cyan)}
+  .stat span{font-size:.8rem;color:var(--muted)}
+
+  /* Terminal */
+  .terminal{background:#0b1226;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .term-bar i{width:12px;height:12px;border-radius:50%;display:block}
+  .term-bar i:nth-child(1){background:#f87171}.term-bar i:nth-child(2){background:#fbbf24}.term-bar i:nth-child(3){background:#34d399}
+  .term-bar span{margin-left:10px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted)}
+  .term-body{padding:24px;font-family:'JetBrains Mono',monospace;font-size:.88rem;line-height:1.9}
+  .term-body .prompt{color:var(--green)}
+  .term-body .cmd{color:#fff}
+  .term-body .ok{color:var(--cyan)}
+  .caret{display:inline-block;width:9px;height:17px;background:var(--cyan);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* Chips de categorías */
+  .chip-strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 18px;border-radius:999px;font-size:.9rem;font-weight:500;transition:all .2s}
+.chip:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+  .chip b{font-family:'JetBrains Mono',monospace;color:var(--cyan)}
+
+  /* ===== Encabezados ===== */
+  .section-head{max-width:680px;margin:0 auto 48px;text-align:center}
+  .section-head .eyebrow{display:inline-block;color:var(--cyan);font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);padding:7px 18px;border-radius:999px;margin-bottom:16px}
+  .section-head h2{font-size:2.15rem;margin-bottom:14px}
+  .section-head p{color:var(--muted)}
+
+  /* ===== Tarjetas de descarga ===== */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .dl-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:13px;transition:all .25s;position:relative;overflow:hidden}
+.dl-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:0;transition:opacity .25s}
+  .dl-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.5);box-shadow:0 22px 44px rgba(0,0,0,.35)}
+  .dl-card:hover::before{opacity:1}
+  .dl-top{display:flex;align-items:center;gap:15px}
+  .logo-tile{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;flex:none;color:#04121f}
+  .t-cyan{background:linear-gradient(135deg,#22d3ee,#0ea5b7)}
+  .t-violet{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff}
+  .t-green{background:linear-gradient(135deg,#34d399,#059669);color:#04121f}
+  .t-amber{background:linear-gradient(135deg,#fbbf24,#d97706)}
+  .t-pink{background:linear-gradient(135deg,#f472b6,#db2777);color:#fff}
+  .t-blue{background:linear-gradient(135deg,#60a5fa,#2563eb);color:#fff}
+  .dl-top h3{font-size:1.08rem}
+.ver{font-size:.75rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+  .dl-card p{color:var(--muted);font-size:.9rem;flex:1}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .tag{font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--panel-2);color:var(--cyan);border:1px solid var(--line)}
+  .tag.linux{color:var(--green)}
+  .tag.win{color:#93c5fd}
+  .tag.mac{color:var(--pink)}
+  .dl-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--cyan),#0ea5b7);color:#04121f;font-weight:600;font-size:.9rem;padding:11px 16px;border-radius:12px;transition:all .2s}
+  .dl-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .dl-note{font-size:.78rem;color:var(--muted);text-align:center}
+
+  /* ===== Pasos / Ruta ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative}
+.step .num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.4rem;color:var(--violet);display:block;margin-bottom:10px}
+  .step h4{margin-bottom:8px;font-size:1rem}
+  .step p{color:var(--muted);font-size:.88rem}
+
+  /* ===== Playground de programación ===== */
+  .play-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}
+  .editor-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-2);flex-wrap:wrap}
+  .seg{display:flex;background:var(--panel-2);border-radius:11px;padding:4px;gap:4px}
+  .seg button{background:transparent;border:0;color:var(--muted);padding:8px 16px;border-radius:8px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s}
+  .seg button.on{background:var(--cyan);color:#04121f}
+  .panel-bar .hint{font-size:.78rem;color:var(--muted)}
+textarea.editor{width:100%;min-height:330px;background:#0b1226;color:#c9f5ff;border:0;outline:none;padding:18px;font-family:'JetBrains Mono',monospace;font-size:.86rem;line-height:1.7;resize:vertical;tab-size:2}
+  textarea.editor:focus{box-shadow:inset 0 0 0 2px rgba(34,211,238,.25)}
+  .editor-actions{display:flex;gap:10px;padding:13px 16px;border-top:1px solid var(--line);background:var(--bg-2);flex-wrap:wrap}
+  .mini-btn{padding:10px 18px;border-radius:11px;border:0;font-weight:600;font-size:.86rem;cursor:pointer;transition:all .2s}
+  .mini-btn.run{background:linear-gradient(135deg,var(--cyan),#0ea5b7);color:#04121f}
+  .mini-btn.run:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .mini-btn.ghost{background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
+  .mini-btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  .out-panel{background:#0b1226;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;min-height:420px}
+.out-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted)}
+  .out-body{padding:16px;font-family:'JetBrains Mono',monospace;font-size:.85rem;flex:1;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .out-line{padding:3px 0}
+  .out-line.log{color:#c9f5ff}
+  .out-line.info{color:var(--cyan)}
+  .out-line.warn{color:var(--amber)}
+  .out-line.error{color:#fca5a5}
+  .iframe-wrap{display:flex;flex-direction:column;flex:1;min-height:380px}
+  iframe.preview{width:100%;flex:1;border:0;background:#fff;min-height:380px}
+  .play-note{margin-top:22px;background:var(--panel);border:1px dashed rgba(34,211,238,.4);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.9rem}
+  .play-note b{color:var(--cyan)}
+
+  /* ===== Recursos ===== */
+  .res-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:all .25s;display:block}
+.res-card:hover{border-color:var(--violet);transform:translateY(-4px)}
+  .res-card h3{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .res-card p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .res-card span{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--cyan)}
+
+  /* ===== Contacto ===== */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:start}
+  .contact-info{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .contact-info h3{margin-bottom:20px}
+  .ci-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+  .ci-row .icon{width:42px;height:42px;border-radius:12px;background:var(--panel-2);display:grid;place-items:center;flex:none}
+  .ci-row .icon svg{width:20px;height:20px;stroke:var(--cyan)}
+  .ci-row b{display:block;font-size:.93rem}
+  .ci-row span{color:var(--muted);font-size:.85rem}
+  form.contact-form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.86rem;font-weight:600;margin-bottom:6px;color:#cdd8ee}
+  .field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:.93rem;background:var(--bg-2);color:var(--text)}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.13)}
+  .field textarea{resize:vertical;min-height:110px}
+  .form-ok{display:none;background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:.92rem}
+
+  /* ===== Footer ===== */
+  footer{background:var(--bg-2);border-top:1px solid var(--line);padding:52px 0 24px;margin-top:0}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;margin-bottom:32px}
+  footer h4{font-size:.96rem;margin-bottom:16px}
+footer a{display:block;color:var(--muted);font-size:.88rem;margin-bottom:10px}
+  footer a:hover{color:var(--cyan)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:20px;text-align:center;font-size:.83rem;color:var(--muted)}
+
+  @media(max-width:960px){
+    .hero-grid,.contact-grid{grid-template-columns:1fr}
+    .hero h1{font-size:2.35rem}
+    .grid-3,.grid-4,.steps{grid-template-columns:repeat(2,1fr)}
+    .stat-row{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    nav.menu{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg-2);flex-direction:column;padding:16px;gap:8px;border-bottom:1px solid var(--line)}
+    nav.menu.open{display:flex}
+    nav.menu a{width:100%}
+    .hamburger{display:block}
+    .nav-cta{display:none}
+  }
+  @media(max-width:580px){
+    .grid-3,.grid-4,.steps,.form-row{grid-template-columns:1fr}
+    .hero{padding:58px 0}
+    section.view{padding:54px 0}
+    .hero h1{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Navegación: 6 pestañas ===== -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#inicio" class="brand" data-nav="inicio">
+      <span class="brand-mark">&gt;_</span>
+      <span>SysDev Hub</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#lenguajes" data-nav="lenguajes">Lenguajes</a>
+      <a href="#sistemas" data-nav="sistemas">Sistemas Operativos</a>
+      <a href="#herramientas" data-nav="herramientas">Herramientas</a>
+      <a href="#practicar" data-nav="practicar">Practicar</a>
+      <a href="#recursos" data-nav="recursos">Recursos</a>
+      <a href="#contacto" data-nav="contacto">Contacto</a>
+    </nav>
+    <a href="#lenguajes" class="nav-cta" data-nav="lenguajes">Descargar ahora</a>
+  </div>
+</header>
+
+<!-- ===== Pestaña: Inicio ===== -->
+<section class="view active" id="inicio">
+<div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow-pill"><span class="dot"></span> Para estudiantes de Ingeniería en Sistemas</span>
+        <h1>Todo el software de tu carrera, <span class="grad">listo para descargar</span></h1>
+        <p class="lead">Lenguajes de programación, sistemas operativos y herramientas de desarrollo reunidos en un solo lugar, con enlaces oficiales y pasos claros de instalación. Deja de buscar por internet: aquí lo encuentras todo.</p>
+        <div class="hero-btns">
+          <a href="#lenguajes" class="btn btn-cyan" data-nav="lenguajes">Ver lenguajes</a>
+          <a href="#sistemas" class="btn btn-ghost" data-nav="sistemas">Ver sistemas operativos</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b data-count="8" data-suffix="+">0</b><span>Lenguajes</span></div>
+          <div class="stat"><b data-count="7" data-suffix="+">0</b><span>Sistemas operativos</span></div>
+          <div class="stat"><b data-count="8" data-suffix="+">0</b><span>Herramientas</span></div>
+<div class="stat"><b data-count="6" data-suffix="+">0</b><span>Recursos de aprendizaje</span></div>
+        </div>
+      </div>
+      <div class="terminal reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>sysdev@hub: ~/descargas</span></div>
+        <div class="term-body">
+          <div><span class="prompt">sysdev@hub:~$</span> <span class="cmd">sysdev --recomendar --carrera sistemas</span></div>
+          <div class="ok">✓ Lenguajes verificados y actualizados</div>
+          <div class="ok">✓ ISOs oficiales de sistemas operativos</div>
+          <div class="ok">✓ Herramientas de desarrollo instalables</div>
+          <div><span class="prompt">sysdev@hub:~$</span> <span class="caret"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="chip-strip">
+        <a class="chip" href="#lenguajes" data-nav="lenguajes"><b>01</b> Python, Java, C++, Rust…</a>
+        <a class="chip" href="#sistemas" data-nav="sistemas"><b>02</b> Windows, Ubuntu, Kali, Fedora…</a>
+<a class="chip" href="#herramientas" data-nav="herramientas"><b>03</b> VS Code, Git, Docker…</a>
+        <a class="chip" href="#practicar" data-nav="practicar"><b>04</b> Editor de código en vivo</a>
+        <a class="chip" href="#recursos" data-nav="recursos"><b>05</b> Documentación y cursos gratis</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding:40px 0 10px">
+    <div class="section-head reveal">
+      <span class="eyebrow">Destacados</span>
+      <h2>Empieza con lo esencial</h2>
+      <p>Estas son las tres instalaciones que casi siempre necesitas en el primer semestre.</p>
+    </div>
+    <div class="grid-3">
+      <div class="dl-card reveal">
+        <div class="dl-top">
+          <div class="logo-tile t-cyan">Py</div>
+          <div><h3>Python</h3><span class="ver">v3.13 · Multiplataforma</span></div>
+        </div>
+        <p>El lenguaje más usado en la carrera: cursos, IA, automatización y fundamentos de programación.</p>
+        <div class="tags"><span class="tag win">Windows</span><span class="tag mac">macOS</span><span class="tag linux">Linux</span></div>
+<a class="dl-btn" href="https://www.python.org/downloads/" tar
